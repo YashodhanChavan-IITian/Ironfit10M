@@ -1,0 +1,16 @@
+{
+  "name": "IronFit 10M — Zero-Injury Strength",
+  "short_name": "IronFit 10M",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#E53935",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%23E53935'/><text x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' font-size='95' fill='white'>💪</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

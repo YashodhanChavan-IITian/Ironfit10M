@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#E53935" />
+  <title>IronFit 10M — Zero-Injury Strength</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- TOP HEADER -->
+  <header class="app-header">
+    <div>
+      <h1>IRONFIT 10M</h1>
+      <span id="statusBadge" class="badge">OFFLINE READY</span>
+    </div>
+    <div class="header-stats">
+      <div class="stat-pill"><strong id="streakCount">0</strong><span>Streak</span></div>
+      <div class="stat-pill"><strong id="completedCount">0</strong><span>Done</span></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT VIEWS -->
+  <main id="appMain">
+    <!-- TAB 1: TRAINING PLAN -->
+    <section id="tab-plan" class="tab-view active">
+      <div class="hero-card">
+        <div class="hero-top">
+          <span class="phase-tag" id="heroPhaseTag">PHASE 1 • MONTHS 1–2</span>
+          <span class="time-tag">4:30 AM • 30 MIN</span>
+        </div>
+        <h2 id="heroPhaseTitle">Neural Foundation & Joint Armor</h2>
+        <p id="heroPhaseDesc">Build joint resilience, activate core stability, and initiate belly-fat reduction safely in 7×7 ft.</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="phaseProgressBar" style="width: 0%"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="phaseProgressText">0 / 60 days in this phase</span>
+          <span id="totalProgressText">0% of 10 Months</span>
+        </div>
+      </div>
+
+      <!-- PHASE SELECTOR -->
+      <div class="section-title">Select Training Phase (10 Months)</div>
+      <div class="phase-scroller" id="phaseSelector"></div>
+
+      <!-- WEEKLY DAYS LIST (LOSE WEIGHT FOR MEN STYLE CARDS) -->
+      <div class="section-title">Weekly 30-Minute Schedule</div>
+      <div id="dayCardsContainer" class="day-cards"></div>
+    </section>
+
+    <!-- TAB 2: REPORTS & TRACKER -->
+    <section id="tab-reports" class="tab-view">
+      <div class="card">
+        <h3>Body Metrics & Belly Tracker</h3>
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <span class="m-label">BMI</span>
+            <strong id="bmiVal">23.7</strong>
+            <span class="m-sub" id="bmiStatus">Healthy</span>
+          </div>
+          <div class="metric-box">
+            <span class="m-label">Weight</span>
+            <strong id="weightVal">70 kg</strong>
+            <span class="m-sub">172 cm</span>
+          </div>
+          <div class="metric-box">
+            <span class="m-label">Belly Fold</span>
+            <strong id="bellyVal">4.5 cm</strong>
+            <span class="m-sub">Target: &lt; 2 cm</span>
+          </div>
+        </div>
+        <form id="logMetricsForm" class="log-form">
+          <input type="number" step="0.1" id="inputWeight" placeholder="Weight (kg)" required />
+          <input type="number" step="0.1" id="inputBelly" placeholder="Belly layer (cm)" required />
+          <button type="submit" class="btn-primary">Save Log</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Progress History</h3>
+        <div id="historyList" class="history-list"></div>
+      </div>
+
+      <div class="card">
+        <h3>App Controls & Data</h3>
+        <div class="setting-row">
+          <span>Voice Coach (Offline TTS)</span>
+          <input type="checkbox" id="toggleVoice" checked />
+        </div>
+        <div class="setting-row">
+          <span>Beep Cues (Offline Audio)</span>
+          <input type="checkbox" id="toggleSound" checked />
+        </div>
+        <div class="btn-row">
+          <button id="exportBtn" class="btn-secondary">Export Backup</button>
+          <button id="resetBtn" class="btn-danger">Reset All</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INDIAN BUDGET NUTRITION -->
+    <section id="tab-diet" class="tab-view">
+      <div class="card">
+        <h3>Zero-Supplement Protein Tracker</h3>
+        <p class="subtext">Daily Target for 70 kg teen athlete: <strong>85–100g protein</strong></p>
+        <div class="progress-bar-wrap large">
+          <div class="progress-bar-fill" id="proteinBar" style="width: 0%"></div>
+        </div>
+        <div class="progress-meta">
+          <strong id="proteinTodayText">0g / 90g today</strong>
+          <button id="clearProteinBtn" class="link-btn">Reset Today</button>
+        </div>
+        <div id="foodList" class="food-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>4:30 AM Golden Rules</h3>
+        <ul class="rules-list">
+          <li><strong>4:20 AM:</strong> Drink 1–2 glasses of plain water. No heavy food before training.</li>
+          <li><strong>5:05 AM Post-Workout:</strong> Soya bhurji / sprouted moong / besan chilla / boiled eggs + roti.</li>
+          <li><strong>Belly Fat Rule:</strong> Cut liquid sugar (sweet chai/cold drinks) and packaged biscuits.</li>
+          <li><strong>Growth Rule:</strong> Milk or curd at dinner + uninterrupted sleep builds real power.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- WORKOUT PREVIEW MODAL -->
+  <div id="previewModal" class="modal hidden">
+    <div class="modal-header">
+      <button class="icon-btn" id="closePreviewBtn">✕</button>
+      <div>
+        <h3 id="previewTitle">Monday — Upper Push</h3>
+        <span class="subtext">5m Warm-Up • 20m Main • 5m Cool-Down</span>
+      </div>
+    </div>
+    <div id="previewExerciseList" class="preview-list"></div>
+    <div class="modal-footer">
+      <button id="startWorkoutBtn" class="btn-primary full">START 30-MIN WORKOUT</button>
+    </div>
+  </div>
+
+  <!-- ACTIVE WORKOUT PLAYER OVERLAY -->
+  <div id="playerModal" class="modal hidden">
+    <div class="player-top">
+      <button class="icon-btn" id="quitPlayerBtn">✕</button>
+      <span id="playerStageBadge" class="stage-badge">WARM-UP (5 MIN)</span>
+      <span id="playerStepCount">1 / 18</span>
+    </div>
+
+    <div class="player-visual">
+      <div id="visualIcon" class="pulse-circle">💪</div>
+      <div id="tempoTag" class="tempo-chip">TEMPO: 3-1-1 • ZERO RISK</div>
+    </div>
+
+    <div class="player-info">
+      <h2 id="playerExName">March in Place + Shoulder Rolls</h2>
+      <p id="playerExCue">Lift knees gently, roll shoulders backward slowly. Keep spine tall.</p>
+    </div>
+
+    <div class="timer-display" id="playerTimer">00:45</div>
+
+    <div class="player-controls">
+      <button id="prevExBtn" class="ctrl-btn">⏮ Prev</button>
+      <button id="pauseResumeBtn" class="btn-primary big">PAUSE</button>
+      <button id="nextExBtn" class="ctrl-btn">Skip ⏭</button>
+    </div>
+    <div class="rest-extras hidden" id="restExtras">
+      <button id="add20Btn" class="btn-secondary">+20s Rest</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="tab-plan"><span>🏋️</span>Training</button>
+    <button class="nav-item" data-tab="tab-reports"><span>📊</span>Reports</button>
+    <button class="nav-item" data-tab="tab-diet"><span>🥗</span>Diet</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
